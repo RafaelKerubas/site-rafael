@@ -1,0 +1,71 @@
+{
+  "atualizado_em": "2026-12-13",
+  "produtos": [
+    {
+      "nome": "Dock Baseus Nomos NU1 Air Spacemate 12-in-1",
+      "categoria": "setup",
+      "foto": "img/promos/baseus-nomos.jpg",
+      "preco_atual": 496.35,
+      "menor_preco": 496.35,
+      "menor_preco_data": "2026-12-10",
+      "nota": "É a dock do meu setup com o Dell G15: monitor, Huion e SD num cabo só.",
+      "link_afiliado": "COLE_AQUI_O_LINK",
+      "loja": "AliExpress"
+    },
+    {
+      "nome": "Monitor LG UltraGear 24\" IPS 144Hz (24G411B)",
+      "categoria": "setup",
+      "foto": "img/promos/lg-ultragear-24g411b.jpg",
+      "preco_atual": 599.00,
+      "menor_preco": 599.00,
+      "menor_preco_data": "2026-11-26",
+      "nota": "O monitor que uso todo dia para editar e jogar.",
+      "link_afiliado": "COLE_AQUI_O_LINK",
+      "loja": "Amazon"
+    },
+    {
+      "nome": "SSD Kingston NV3 1TB NVMe",
+      "categoria": "setup",
+      "foto": "img/promos/kingston-nv3-1tb.jpg",
+      "preco_atual": 911.05,
+      "menor_preco": 911.05,
+      "menor_preco_data": "2026-12-10",
+      "nota": "Segundo drive do meu G15, para parar de viver apagando arquivo.",
+      "link_afiliado": "COLE_AQUI_O_LINK",
+      "loja": "Mercado Livre"
+    },
+    {
+      "nome": "Mouse Logitech M240 Silent",
+      "categoria": "setup",
+      "foto": "img/promos/logitech-m240-silent.jpg",
+      "preco_atual": 64.37,
+      "menor_preco": 64.37,
+      "menor_preco_data": "2026-12-10",
+      "nota": "Bluetooth, uma pilha AA que dura 18 meses. Nada de recarregável duvidoso.",
+      "link_afiliado": "COLE_AQUI_O_LINK",
+      "loja": "Mercado Livre"
+    },
+    {
+      "nome": "Mesa digitalizadora Huion",
+      "categoria": "pixel art",
+      "foto": "img/promos/huion-mesa.jpg",
+      "preco_atual": null,
+      "menor_preco": null,
+      "menor_preco_data": null,
+      "nota": "É nela que desenho pixel art e faço os retoques das capas.",
+      "link_afiliado": "COLE_AQUI_O_LINK",
+      "loja": "Mercado Livre"
+    },
+    {
+      "nome": "Kindle",
+      "categoria": "leitura",
+      "foto": "img/promos/kindle.jpg",
+      "preco_atual": null,
+      "menor_preco": null,
+      "menor_preco_data": null,
+      "nota": "Leio nele toda noite há cinco anos. Não cai na cara.",
+      "link_afiliado": "COLE_AQUI_O_LINK",
+      "loja": "Amazon"
+    }
+  ]
+}
