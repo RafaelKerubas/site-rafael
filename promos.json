@@ -84,6 +84,54 @@
       "nota": "Tela Full HD para desenhar direto sobre a arte. Para quem faz pixel art e ilustração, muda o jogo.",
       "preco_atual": 1749.43,
       "preco_nota": "em 18x de R$ 114,95"
+    },
+    {
+      "nome": "Controle Machenike G5 Pro Hall Effect PC Switch Android iOS",
+      "categoria": "games",
+      "foto": "img/promos/machenike-g5-pro.jpg",
+      "preco_atual": 293.9,
+      "menor_preco": 293.9,
+      "menor_preco_data": "2026-12-13",
+      "preco_nota": "em 8x de R$ 36,74 sem juros",
+      "nota": "Analógico Hall Effect, o que não dá drift. PC, Switch, Android e iOS num controle só.",
+      "link_afiliado": "https://meli.la/2trbbSS",
+      "loja": "Mercado Livre"
+    },
+    {
+      "nome": "Nintendo Switch OLED + Mario Wonder + 3 meses de Online",
+      "categoria": "games",
+      "foto": "img/promos/switch-oled-mario.jpg",
+      "preco_atual": 1899.05,
+      "menor_preco": 1899.05,
+      "menor_preco_data": "2026-12-13",
+      "preco_nota": "no Pix",
+      "nota": "Bundle completo com Mario Wonder e três meses de Online. Preço redondo para presente de Natal.",
+      "link_afiliado": "https://meli.la/2KDrXhj",
+      "loja": "Mercado Livre"
+    },
+    {
+      "nome": "Controle 8BitDo Ultimate 2 Wireless com dock",
+      "categoria": "games",
+      "foto": "img/promos/8bitdo-ultimate-2.jpg",
+      "preco_atual": 402.55,
+      "menor_preco": 402.55,
+      "menor_preco_data": "2026-12-13",
+      "preco_nota": "em 18x de R$ 26,61",
+      "nota": "8BitDo é a marca que quem joga retrô respeita. Com dock de carregamento, fica bonito no setup e sempre pronto.",
+      "link_afiliado": "https://meli.la/1vXGUTo",
+      "loja": "Mercado Livre"
+    },
+    {
+      "nome": "Console portátil retrô Premium 4K HDMI 64GB",
+      "categoria": "games retrô",
+      "foto": "img/promos/portatil-retro.jpg",
+      "preco_atual": 259.05,
+      "menor_preco": 259.05,
+      "menor_preco_data": "2026-12-13",
+      "preco_nota": "em 18x de R$ 17,32",
+      "nota": "Handheld retrô com saída HDMI para jogar na TV. Street Fighter na foto não é por acaso.",
+      "link_afiliado": "https://meli.la/1sFTM59",
+      "loja": "Mercado Livre"
     }
   ]
 }
