@@ -10,7 +10,8 @@
       "menor_preco_data": "2026-12-13",
       "nome": "Xiaomi Poco X7 Pro 5G 512GB 12GB RAM Preto Global",
       "nota": "É a linha do meu próprio celular. 512GB e 12GB de RAM por esse preço no Pix é difícil de bater.",
-      "preco_atual": 2700.0
+      "preco_atual": 2700.0,
+      "preco_nota": "no Pix"
     },
     {
       "categoria": "setup",
@@ -21,7 +22,8 @@
       "menor_preco_data": "2026-12-13",
       "nome": "Notebook Gamer Alienware DA15 Core 5 8GB 512GB RTX 3050 Linux",
       "nota": "Primo do meu Dell G15, vendido pela própria Dell. Para quem quer notebook gamer sem pagar preço de Alienware topo de linha.",
-      "preco_atual": 5928.0
+      "preco_atual": 5928.0,
+      "preco_nota": "em 15x de R$ 395,24 sem juros"
     },
     {
       "categoria": "setup",
@@ -32,7 +34,8 @@
       "menor_preco_data": "2026-12-13",
       "nome": "Monitor LG UltraGear 27\" IPS 144Hz Full HD 27G411B",
       "nota": "Irmão maior do meu UltraGear de 24 polegadas, que uso todo dia para editar e jogar. IPS 144Hz nesse preço é oferta de verdade.",
-      "preco_atual": 776.48
+      "preco_atual": 776.48,
+      "preco_nota": "no Pix"
     },
     {
       "categoria": "setup",
@@ -43,7 +46,8 @@
       "menor_preco_data": "2026-12-10",
       "nome": "SSD Kingston NV3 1TB M.2 NVMe PCIe Gen 4.0",
       "nota": "É o segundo drive do meu G15. Paguei R$ 911,05 no dia 10, então por esse preço de hoje eu esperaria voltar para perto dos 900.",
-      "preco_atual": 1168.46
+      "preco_atual": 1168.46,
+      "preco_nota": "no Pix"
     },
     {
       "categoria": "setup",
@@ -54,7 +58,8 @@
       "menor_preco_data": "2026-12-10",
       "nome": "Docking Station Baseus Nomos NU1 Air Spacemate 12 em 1",
       "nota": "É a dock do meu setup. No Mercado Livre chega rápido, mas paguei R$ 496,35 importando. Quem tiver paciência paga quase metade.",
-      "preco_atual": 907.0
+      "preco_atual": 907.0,
+      "preco_nota": "em 18x de R$ 60,17"
     },
     {
       "categoria": "setup",
@@ -65,7 +70,8 @@
       "menor_preco_data": "2026-12-13",
       "nome": "Mouse sem fio Logitech M220 com pilha inclusa",
       "nota": "Pilha, não recarregável duvidoso, e na faixa dos 65 reais. Mouse de mochila tem que ser assim.",
-      "preco_atual": 63.9
+      "preco_atual": 63.9,
+      "preco_nota": "em 5x de R$ 12,78 sem juros"
     },
     {
       "categoria": "pixel art",
@@ -76,7 +82,8 @@
       "menor_preco_data": "2026-12-13",
       "nome": "Mesa digitalizadora Huion Kamvas 13 Full HD",
       "nota": "Tela Full HD para desenhar direto sobre a arte. Para quem faz pixel art e ilustração, muda o jogo.",
-      "preco_atual": 1749.43
+      "preco_atual": 1749.43,
+      "preco_nota": "em 18x de R$ 114,95"
     }
   ]
 }

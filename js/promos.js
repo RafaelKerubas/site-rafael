@@ -1,8 +1,12 @@
 (() => {
     const grid = document.getElementById('promos-grid');
     const updatedEl = document.getElementById('promos-updated');
+    const filtersEl = document.getElementById('promos-filters');
 
     if (!grid) return;
+
+    let sortedProdutos = [];
+    let activeCategory = 'todas';
 
     function formatBRL(value) {
         return 'R$ ' + value.toLocaleString('pt-BR', {
@@ -16,6 +20,14 @@
         const parts = isoDate.split('-');
         if (parts.length !== 3) return isoDate;
         return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function isLowestPrice(produto) {
+        return (
+            typeof produto.preco_atual === 'number' &&
+            typeof produto.menor_preco === 'number' &&
+            produto.preco_atual === produto.menor_preco
+        );
     }
 
     function createPromoCard(produto) {
@@ -65,12 +77,19 @@
 
         const hasCurrent = typeof produto.preco_atual === 'number';
         const hasLowest = typeof produto.menor_preco === 'number';
-        const isLowest = hasCurrent && hasLowest && produto.preco_atual === produto.menor_preco;
+        const isLowest = isLowestPrice(produto);
 
         const price = document.createElement('span');
         price.className = hasCurrent ? 'promo-price' : 'promo-price promo-price--pending';
         price.textContent = hasCurrent ? formatBRL(produto.preco_atual) : 'Preço a preencher';
         priceRow.appendChild(price);
+
+        if (produto.preco_nota) {
+            const priceNote = document.createElement('span');
+            priceNote.className = 'promo-price-note';
+            priceNote.textContent = produto.preco_nota;
+            priceRow.appendChild(priceNote);
+        }
 
         if (isLowest) {
             const badge = document.createElement('span');
@@ -112,6 +131,63 @@
         return card;
     }
 
+    function renderGrid() {
+        grid.innerHTML = '';
+
+        const filtered = activeCategory === 'todas'
+            ? sortedProdutos
+            : sortedProdutos.filter((p) => p.categoria === activeCategory);
+
+        if (filtered.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'promos-status';
+            empty.textContent = 'Nenhuma oferta encontrada nesta categoria.';
+            grid.appendChild(empty);
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+        for (const produto of filtered) {
+            fragment.appendChild(createPromoCard(produto));
+        }
+        grid.appendChild(fragment);
+    }
+
+    function renderFilters(produtos) {
+        if (!filtersEl) return;
+
+        const categories = ['todas'];
+        for (const p of produtos) {
+            if (p.categoria && !categories.includes(p.categoria)) {
+                categories.push(p.categoria);
+            }
+        }
+
+        filtersEl.innerHTML = '';
+        for (const cat of categories) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = cat === activeCategory
+                ? 'promo-filter-btn promo-filter-btn--active'
+                : 'promo-filter-btn';
+            btn.setAttribute('aria-pressed', String(cat === activeCategory));
+            btn.textContent = `[${cat}]`;
+            btn.addEventListener('click', () => {
+                if (activeCategory === cat) return;
+                activeCategory = cat;
+                for (const child of filtersEl.querySelectorAll('.promo-filter-btn')) {
+                    const isActive = child.textContent === `[${cat}]`;
+                    child.classList.toggle('promo-filter-btn--active', isActive);
+                    child.setAttribute('aria-pressed', String(isActive));
+                }
+                renderGrid();
+            });
+            filtersEl.appendChild(btn);
+        }
+
+        filtersEl.hidden = categories.length <= 1;
+    }
+
     async function loadPromos() {
         try {
             const response = await fetch('promos.json', { cache: 'no-store' });
@@ -126,21 +202,19 @@
                 updatedEl.hidden = false;
             }
 
-            grid.innerHTML = '';
-
-            if (produtos.length === 0) {
-                const empty = document.createElement('p');
-                empty.className = 'promos-status';
-                empty.textContent = 'Nenhuma oferta cadastrada no momento.';
-                grid.appendChild(empty);
-                return;
+            const lowestGroup = [];
+            const otherGroup = [];
+            for (const p of produtos) {
+                if (isLowestPrice(p)) {
+                    lowestGroup.push(p);
+                } else {
+                    otherGroup.push(p);
+                }
             }
+            sortedProdutos = [...lowestGroup, ...otherGroup];
 
-            const fragment = document.createDocumentFragment();
-            for (const produto of produtos) {
-                fragment.appendChild(createPromoCard(produto));
-            }
-            grid.appendChild(fragment);
+            renderFilters(produtos);
+            renderGrid();
         } catch (err) {
             grid.innerHTML = '';
             const errorMsg = document.createElement('p');
