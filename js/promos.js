@@ -26,8 +26,32 @@
         return (
             typeof produto.preco_atual === 'number' &&
             typeof produto.menor_preco === 'number' &&
-            produto.preco_atual === produto.menor_preco
+            produto.preco_atual <= produto.menor_preco
         );
+    }
+
+    function getOfferMeter(precoAtual, menorPreco) {
+        const pctAbove = ((precoAtual - menorPreco) / menorPreco) * 100;
+        const clamped = Math.min(50, Math.max(0, pctAbove));
+        const markerPos = (clamped / 50) * 100;
+
+        let label = 'foge';
+        let tier = 'foge';
+        if (pctAbove <= 0) {
+            label = 'precinho';
+            tier = 'precinho';
+        } else if (pctAbove <= 5) {
+            label = 'muito bom';
+            tier = 'muito-bom';
+        } else if (pctAbove <= 15) {
+            label = 'bom';
+            tier = 'bom';
+        } else if (pctAbove <= 30) {
+            label = 'espera';
+            tier = 'espera';
+        }
+
+        return { pctAbove, markerPos, label, tier };
     }
 
     function createPromoCard(produto) {
@@ -77,7 +101,6 @@
 
         const hasCurrent = typeof produto.preco_atual === 'number';
         const hasLowest = typeof produto.menor_preco === 'number';
-        const isLowest = isLowestPrice(produto);
 
         const price = document.createElement('span');
         price.className = hasCurrent ? 'promo-price' : 'promo-price promo-price--pending';
@@ -91,25 +114,52 @@
             priceRow.appendChild(priceNote);
         }
 
-        if (isLowest) {
-            const badge = document.createElement('span');
-            badge.className = 'promo-badge';
-            badge.textContent = 'MENOR PREÇO';
-            priceRow.appendChild(badge);
-        }
         pricing.appendChild(priceRow);
 
-        const lowest = document.createElement('p');
-        lowest.className = 'promo-lowest';
-        if (hasLowest) {
-            const dateStr = formatDateBR(produto.menor_preco_data);
-            lowest.textContent = dateStr
-                ? `menor preço: ${formatBRL(produto.menor_preco)} em ${dateStr}`
-                : `menor preço: ${formatBRL(produto.menor_preco)}`;
+        if (hasCurrent && hasLowest && produto.menor_preco > 0) {
+            const meterData = getOfferMeter(produto.preco_atual, produto.menor_preco);
+
+            const meter = document.createElement('div');
+            meter.className = 'promo-meter';
+
+            const meterRow = document.createElement('div');
+            meterRow.className = 'promo-meter-row';
+
+            const track = document.createElement('div');
+            track.className = 'promo-meter-track';
+            track.setAttribute('aria-hidden', 'true');
+
+            const marker = document.createElement('span');
+            marker.className = 'promo-meter-marker';
+            marker.style.left = `${meterData.markerPos.toFixed(1)}%`;
+            track.appendChild(marker);
+
+            const meterLabel = document.createElement('span');
+            meterLabel.className = `promo-meter-label promo-meter-label--${meterData.tier}`;
+            meterLabel.textContent = meterData.label;
+
+            meterRow.appendChild(track);
+            meterRow.appendChild(meterLabel);
+            meter.appendChild(meterRow);
+
+            const lowest = document.createElement('p');
+            lowest.className = 'promo-lowest';
+            const lowestText = `menor já visto: ${formatBRL(produto.menor_preco)}`;
+            if (produto.preco_atual > produto.menor_preco) {
+                const pctRounded = Math.round(meterData.pctAbove);
+                lowest.textContent = `${lowestText} · +${pctRounded}% acima do menor`;
+            } else {
+                lowest.textContent = lowestText;
+            }
+            meter.appendChild(lowest);
+            pricing.appendChild(meter);
         } else {
-            lowest.textContent = 'menor preço: a registrar';
+            const lowest = document.createElement('p');
+            lowest.className = 'promo-lowest';
+            lowest.textContent = 'menor já visto: a registrar';
+            pricing.appendChild(lowest);
         }
-        pricing.appendChild(lowest);
+
         body.appendChild(pricing);
 
         if (produto.nota) {
